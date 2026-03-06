@@ -1,0 +1,137 @@
+
+.header{
+    margin: 30px auto;
+    background: url('/header_img.png') no-repeat center;
+    background-size: cover;
+    position: relative;
+    height: 34vw;
+    border-radius: 18px;
+}
+
+.header-contents{
+    position: absolute;
+    left: 6vw;
+    bottom: 15%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 60%;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.header-contents h2{
+    font-weight: 700;
+    font-size: max(3.9vw,22px);
+    color: white;
+    line-height: 1.2;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+
+.header-contents{
+    position: absolute;
+    left: 6vw;
+    bottom: 15%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 60%;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.header-contents p{
+    font-size: max(1.2vw,14px);
+    color: white;
+    line-height: 1.6;
+}
+
+
+
+.header-contents button{
+    padding: 12px 24px;
+    border: none;
+    background: white;
+    color: #747474;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 14px;
+    width: fit-content;
+}
+
+/* ===== 1050px ===== */
+@media (max-width:1050px){
+
+    .header{
+        height: 38vw;
+    }
+
+    .header-contents{
+        max-width: 65%;
+        gap: 15px;
+    }
+
+    .header-contents h2{
+        font-size: max(4.5vw,20px);
+    }
+
+    .header-contents p{
+        font-size: max(1.5vw,13px);
+    }
+
+}
+
+/* ===== 900px ===== */
+@media (max-width:900px){
+
+    .header{
+        height: 42vw;
+    }
+
+    .header-contents{
+        max-width: 70%;
+        gap: 12px;
+    }
+
+    .header-contents h2{
+        font-size: max(5vw,18px);
+    }
+
+    .header-contents p{
+        font-size: max(1.8vw,12px);
+    }
+
+    .header-contents button{
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+
+}
+
+/* ===== 750px ===== */
+@media (max-width:750px){
+
+    .header{
+        height: 55vw;
+    }
+
+    .header-contents{
+        max-width: 80%;
+        left: 5vw;
+        bottom: 12%;
+        gap: 10px;
+    }
+
+    .header-contents h2{
+        font-size: max(6vw,16px);
+    }
+
+    .header-contents p{
+        display: none; /* hide paragraph for small screens */
+    }
+
+    .header-contents button{
+        padding: 8px 18px;
+        font-size: 12px;
+    }
+
+}

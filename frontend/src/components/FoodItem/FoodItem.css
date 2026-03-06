@@ -1,0 +1,82 @@
+.food-item{
+    width: 100%;
+    max-width: 300px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    cursor: pointer;
+    animation: fadeIn 0.5s ease-in-out;
+}
+.food-item:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+.food-item-image{
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+.food-item-info{
+    padding: 20px;
+
+}
+.food-item-name-rating{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.food-item-name-rating p{
+    font-size: 20px;
+    font-weight: 600;
+    color: #262626;
+}
+.food-item-name-rating img{
+    width: 70px;
+}
+.food-item-description{
+    font-size: 14px;
+    color: #676767;
+}
+.food-item-price{
+    margin-top: 15px;
+    font-size: 18px;
+    font-weight: 500;
+    color: tomato;
+}
+.food-item-img-container{
+    position: relative;
+}
+.food-item-img-container .add{
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 14px;
+    width:35px;
+    cursor: pointer;
+}
+.food-item-img-container .add:hover{
+    background-color: tomato;
+    color:white;
+}
+.food-item-counter{
+    position: absolute;
+    background-color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    bottom: 15px;
+    right:15px;
+    gap: 10px;
+}
+.food-item-counter img{
+    cursor: pointer;
+}

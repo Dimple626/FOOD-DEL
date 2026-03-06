@@ -1,0 +1,140 @@
+.explore-menu{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.explore-menu h1{
+    color: #262626;
+    font-size: 24px;
+    font-weight: 600;
+}
+.explore-menu-text{
+    max-width: 80%;
+    color:black;
+    
+}
+.explore-menu-list{
+    display: flex;
+    gap: 30px;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    overflow-x:scroll ;
+    margin: 20px 0px;
+}
+.explore-menu-list::-webkit-scrollbar{
+    display: none;
+}
+.explore-menu-list-item img{
+    min-width: 150px;
+    padding: 20px;
+    background-color: #f5f5f5;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.explore-menu-list-item img:hover{
+    transform: scale(1.05);
+}
+.explore-menu-list-item p{
+    margin-top: 10px;
+    font-size: max(1.4vw,16px);
+    color: #747474;
+    cursor: pointer;
+}
+.explore-menu hr{
+    margin: 10px 0px;
+    height: 2px;
+    background-color: #e0e0e0;
+    border:none
+}
+.explore-menu-list-item .active{
+    outline:4px solid tomato;
+    padding: 2px;
+}
+/* ===== 1050px ===== */
+@media (max-width:1050px){
+
+    .explore-menu h1{
+        font-size: 22px;
+    }
+
+    .explore-menu-text{
+        max-width: 90%;
+        font-size: 14px;
+    }
+
+    .explore-menu-list{
+        gap: 25px;
+    }
+
+    .explore-menu-list-item img{
+        min-width: 130px;
+        padding: 18px;
+    }
+
+    .explore-menu-list-item p{
+        font-size: max(1.6vw,14px);
+    }
+
+}
+
+
+/* ===== 900px ===== */
+@media (max-width:900px){
+
+    .explore-menu h1{
+        font-size: 20px;
+    }
+
+    .explore-menu-text{
+        max-width: 95%;
+        font-size: 13px;
+    }
+
+    .explore-menu-list{
+        gap: 20px;
+    }
+
+    .explore-menu-list-item img{
+        min-width: 110px;
+        padding: 16px;
+    }
+
+    .explore-menu-list-item p{
+        font-size: max(1.8vw,13px);
+    }
+
+}
+
+
+/* ===== 750px ===== */
+@media (max-width:750px){
+
+    .explore-menu{
+        gap: 15px;
+    }
+
+    .explore-menu h1{
+        font-size: 18px;
+    }
+
+    .explore-menu-text{
+        max-width: 100%;
+        font-size: 12px;
+    }
+
+    .explore-menu-list{
+        gap: 15px;
+    }
+
+    .explore-menu-list-item img{
+        min-width: 90px;
+        padding: 12px;
+    }
+
+    .explore-menu-list-item p{
+        font-size: 12px;
+    }
+
+}
