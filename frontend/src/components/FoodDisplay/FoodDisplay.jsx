@@ -1,7 +1,7 @@
 
 import React, { useContext } from 'react'
 import './FoodDisplay.css'
-import { StoreContext } from '../../context/StoreContext'
+import { StoreContext } from '../../Context/StoreContext'
 import FoodItem from '../FoodItem/FoodItem'
 
 const FoodDisplay = ({category}) => {
@@ -16,7 +16,7 @@ const FoodDisplay = ({category}) => {
         <div className="food-display-list">
 
             {food_list.map((item, index) => {
-
+                
                 if(category === "All" || category === item.category){
                     return (
                         <FoodItem

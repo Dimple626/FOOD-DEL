@@ -1,189 +1,95 @@
 
-import React, { useContext, useState } from "react";
+import React, { useContext } from "react";
 import "./Cart.css";
-import { StoreContext } from "../../context/StoreContext";
+import { StoreContext } from "../../Context/StoreContext";
 import { useNavigate } from "react-router-dom";
 
 const Cart = () => {
+  const { cartItems, food_list, removeFromCart, getTotalCartAmount, url } =
+    useContext(StoreContext);
 
-  const { cartItems, food_list, removeFromCart } = useContext(StoreContext);
   const navigate = useNavigate();
 
-  const [promoCode, setPromoCode] = useState("");
-  const [discount, setDiscount] = useState(0);
-  const [message, setMessage] = useState("");
-
-  // Calculate subtotal
-  const subtotal = food_list.reduce((total, item) => {
-    if (cartItems[item._id] > 0) {
-      return total + item.price * cartItems[item._id];
-    }
-    return total;
-  }, 0);
-
-  // Delivery fee logic
-  const deliveryFee = subtotal === 0 ? 0 : 2;
-
-  // Total price
-  const total = subtotal + deliveryFee - discount;
-
-  // Promo code logic
-  const applyPromo = () => {
-
-    if (promoCode === "SAVE10") {
-      setDiscount(subtotal * 0.10);
-      setMessage("🎉 10% discount applied!");
-    }
-
-    else if (promoCode === "FOOD20") {
-      setDiscount(20);
-      setMessage("🔥 $20 discount applied!");
-    }
-
-    else {
-      setDiscount(0);
-      setMessage("❌ Invalid promo code");
-    }
-
-  };
-
   return (
-    <div className="cart">
-
-      {/* CART ITEMS */}
+    <div className="cart-container">
+      <h1 className="cart-heading">🛒 Your Shopping Cart</h1>
 
       <div className="cart-items">
-
         <div className="cart-items-title">
-          <p>Image</p>
-          <p>Title</p>
+          <p>Item</p>
+          <p>Name</p>
           <p>Price</p>
-          <p>Quantity</p>
+          <p>Qty</p>
           <p>Total</p>
           <p>Remove</p>
         </div>
 
-        <hr />
-
         {food_list.map((item) => {
-
           if (cartItems[item._id] > 0) {
-
             return (
+              <div key={item._id} className="cart-items-row">
+                <img src={url + "/images/" + item.image} alt="" />
 
-              <div className="cart-items-title cart-items-item" key={item._id}>
+                <p className="item-name">{item.name}</p>
 
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  className="cart-item-image"
-                />
+                <p className="price">${item.price}</p>
 
-                <p>{item.name}</p>
+                <p className="quantity">{cartItems[item._id]}</p>
 
-                <p>${item.price}</p>
+                <p className="total">
+                  ${item.price * cartItems[item._id]}
+                </p>
 
-                <p>{cartItems[item._id]}</p>
-
-                <p>${(item.price * cartItems[item._id]).toFixed(2)}</p>
-
-                <p
+                <button
                   className="remove-btn"
                   onClick={() => removeFromCart(item._id)}
                 >
-                  x
-                </p>
-
+                  ❌
+                </button>
               </div>
-
             );
-
           }
-
-          return null;
-
         })}
-
       </div>
 
-
-      {/* CART BOTTOM SECTION */}
-
       <div className="cart-bottom">
-
-        {/* CART TOTAL */}
-
         <div className="cart-total">
+          <h2>Cart Summary</h2>
 
-          <h2>Cart Totals</h2>
-
-          <div className="cart-total-details">
+          <div className="summary-row">
             <p>Subtotal</p>
-            <p>${subtotal.toFixed(2)}</p>
+            <p>${getTotalCartAmount()}</p>
           </div>
 
-          <div className="cart-total-details">
+          <div className="summary-row">
             <p>Delivery Fee</p>
-            <p>${deliveryFee}</p>
+            <p>${getTotalCartAmount() === 0 ? 0 : 2}</p>
           </div>
 
-          <div className="cart-total-details">
-            <p>Discount</p>
-            <p>- ${discount.toFixed(2)}</p>
-          </div>
-
-          <hr />
-
-          <div className="cart-total-details">
+          <div className="summary-row total-price">
             <b>Total</b>
-            <b>${total.toFixed(2)}</b>
+            <b>
+              ${getTotalCartAmount() === 0 ? 0 : getTotalCartAmount() + 2}
+            </b>
           </div>
 
           <button
-            disabled={subtotal === 0}
+            className="checkout-btn"
             onClick={() => navigate("/order")}
           >
-            PROCEED TO CHECKOUT
+            Proceed to Checkout →
           </button>
-
         </div>
-
-
-        {/* PROMO CODE */}
 
         <div className="cart-promocode">
+          <p>Have a Promo Code?</p>
 
-          <p>If you have a promo code, enter it here</p>
-
-          <div className="cart-promocode-input">
-
-            <input
-              type="text"
-              placeholder="Enter promo code"
-              value={promoCode}
-              onChange={(e) => setPromoCode(e.target.value)}
-            />
-
-            <button onClick={applyPromo}>Apply</button>
-
+          <div className="promo-input">
+            <input type="text" placeholder="Enter promo code" />
+            <button>Apply</button>
           </div>
-
-          <p className="promo-message">{message}</p>
-
-          <div className="available-offers">
-
-            <h4>Available Offers</h4>
-
-            <p>🎉 SAVE10 – Get 10% off</p>
-
-            <p>🔥 FOOD20 – Get $20 off</p>
-
-          </div>
-
         </div>
-
       </div>
-
     </div>
   );
 };

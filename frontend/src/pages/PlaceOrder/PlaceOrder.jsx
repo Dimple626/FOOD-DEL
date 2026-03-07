@@ -1,13 +1,29 @@
-
-import React from "react";
+import React, { useContext } from "react";
 import "./PlaceOrder.css";
 import { useNavigate } from "react-router-dom";
+import { StoreContext } from "../../Context/StoreContext";
 
 const PlaceOrder = () => {
+
+  const navigate = useNavigate();
+  const { setCartItems } = useContext(StoreContext); // access cart state
+
+  const handleSubmit = (e) => {
+    e.preventDefault();   
+
+    // Clear cart after order
+    setCartItems({});
+
+    // Redirect to success page
+    navigate("/success");
+  };
+
   return (
-    <form className="place-order">
+
+    <form className="place-order" onSubmit={handleSubmit}>
 
       {/* LEFT SIDE - DELIVERY INFO */}
+
       <div className="place-order-left">
 
         <p className="title">Delivery Information</p>
@@ -35,6 +51,7 @@ const PlaceOrder = () => {
 
       </div>
 
+
       {/* RIGHT SIDE - ORDER SUMMARY */}
 
       <div className="place-order-right">
@@ -60,7 +77,9 @@ const PlaceOrder = () => {
             <b>$122</b>
           </div>
 
-          <button type="submit">PLACE ORDER</button>
+          <button type="submit">
+            PLACE ORDER
+          </button>
 
         </div>
 
