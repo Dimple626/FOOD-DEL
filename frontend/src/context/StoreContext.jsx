@@ -9,7 +9,7 @@ const StoreContextProvider =(props)=>{
 
     
     const [cartItems,setCartItems] = useState({});  
-    const url = "https://food-del-312.onrender.com"
+    const url = "http://localhost:4001";
     const [token,setToken]=useState("")
     const [food_list,setFoodList]=useState([]);
 
