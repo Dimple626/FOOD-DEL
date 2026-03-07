@@ -40,12 +40,12 @@ const StoreContextProvider =(props)=>{
         for(const item in cartItems)
             {
                 if(cartItems[item]>0){
-                //console.log({item});
-                //let itemInfo=food_list.find((product)=>(product._id ===item));
-                //totalAmount+=(itemInfo.price)*cartItems[item];
-                let itemInfo= food_list.find((product)=>product._id ===item);
-                //console.log({itemInfo});
-                totalAmount+=(itemInfo.price)*cartItems[item];
+               let itemInfo = food_list.find((product)=>product._id === item);
+
+                if(itemInfo){
+                 totalAmount += itemInfo.price * cartItems[item];
+                }
+                
                 
                 }
             }
