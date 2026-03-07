@@ -1,55 +1,63 @@
-# 🍔 Food Delivery Web App
+🍔 Food Delivery Web App
 
-A full-stack food delivery application where users can browse dishes, add them to cart, place orders, and admins can manage food items through an admin dashboard.
+A full-stack food delivery web application where users can browse dishes, add items to the cart, and place orders. The project also includes an admin panel to manage food items and a backend API for handling data.
 
----
-
-## 🚀 Live Demo
-
-Frontend: https://food-del-626.onrender.com 
-Admin Panel: https://food-del-3-hdzg.onrender.com 
-Backend API: https://food-del-312.onrender.com
-
----
-
-## 🛠 Tech Stack
-
-Frontend
-- React.js
-- Vite
-- CSS
-
-Backend
-- Node.js
-- Express.js
-
-Database
-- MongoDB Atlas
-
-Deployment
-- Render / Vercel
-
----
-
-## ✨ Features
-
+🚀 Features
 User Side
-- Browse food items
-- Add items to cart
-- Place orders
-- Responsive UI
+
+Browse food items
+
+Add / remove items from cart
+
+View cart total
+
+Place orders
 
 Admin Panel
-- Add new food items
-- Upload food images
-- Manage menu
+
+Add new food items
+
+Upload food images
+
+Manage menu items
 
 Backend
-- REST APIs
-- Cart management
-- Order handling
-- MongoDB database integration
 
----
+REST API for food items, cart, and orders
 
-## 📂 Project Structure
+MongoDB database integration
+
+Image upload handling
+
+🛠 Tech Stack
+
+Frontend
+
+React.js
+
+Vite
+
+CSS
+
+Backend
+
+Node.js
+
+Express.js
+
+Database
+
+MongoDB Atlas
+
+Deployment
+
+Render
+
+📂 Project Structure
+Food-del
+│
+├── frontend   # React user interface
+├── admin      # Admin dashboard
+└── Backend    # Node.js + Express API
+⚙️ Installation (Run Locally)
+
