@@ -1,21 +1,72 @@
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
 import "./PlaceOrder.css";
 import { useNavigate } from "react-router-dom";
 import { StoreContext } from "../../Context/StoreContext";
+import axios from "axios";
 
 const PlaceOrder = () => {
 
   const navigate = useNavigate();
-  const { setCartItems } = useContext(StoreContext); // access cart state
+  const { getTotalCartAmount, token, food_list, cartItems, url, setCartItems } = useContext(StoreContext);
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    street: "",
+    city: "",
+    state: "",
+    zipcode: "",
+    country: "",
+    phone: ""
+  });
 
-  const handleSubmit = (e) => {
-    e.preventDefault();   
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
 
-    // Clear cart after order
-    setCartItems({});
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-    // Redirect to success page
-    navigate("/success");
+    if (!token) {
+      alert("Please login to place an order");
+      navigate("/login");
+      return;
+    }
+
+    // Prepare order items
+    let orderItems = [];
+    food_list.forEach((item) => {
+      if (cartItems[item._id] > 0) {
+        let itemInfo = { ...item };
+        itemInfo["quantity"] = cartItems[item._id];
+        orderItems.push(itemInfo);
+      }
+    });
+
+    let orderData = {
+      address: formData,
+      items: orderItems,
+      amount: getTotalCartAmount() + 2, // Adding delivery fee
+    };
+
+    try {
+      const response = await axios.post(url + "/api/order/place", orderData, { headers: { token } });
+      
+      if (response.data.success) {
+        navigate("/success");
+        // Clear cart after successful order
+        setCartItems({});
+      } else {
+        alert("Failed to place order");
+      }
+    } catch (error) {
+      console.error("Error placing order:", error);
+      alert("Error placing order. Please try again.");
+    }
   };
 
   return (
@@ -29,25 +80,25 @@ const PlaceOrder = () => {
         <p className="title">Delivery Information</p>
 
         <div className="multi-fields">
-          <input type="text" placeholder="First Name" required />
-          <input type="text" placeholder="Last Name" required />
+          <input type="text" name="firstName" value={formData.firstName} onChange={handleInputChange} placeholder="First Name" required />
+          <input type="text" name="lastName" value={formData.lastName} onChange={handleInputChange} placeholder="Last Name" required />
         </div>
 
-        <input type="email" placeholder="Email Address" required />
+        <input type="email" name="email" value={formData.email} onChange={handleInputChange} placeholder="Email Address" required />
 
-        <input type="text" placeholder="Street Address" required />
+        <input type="text" name="street" value={formData.street} onChange={handleInputChange} placeholder="Street Address" required />
 
         <div className="multi-fields">
-          <input type="text" placeholder="City" required />
-          <input type="text" placeholder="State" required />
+          <input type="text" name="city" value={formData.city} onChange={handleInputChange} placeholder="City" required />
+          <input type="text" name="state" value={formData.state} onChange={handleInputChange} placeholder="State" required />
         </div>
 
         <div className="multi-fields">
-          <input type="text" placeholder="Zip Code" required />
-          <input type="text" placeholder="Country" required />
+          <input type="text" name="zipcode" value={formData.zipcode} onChange={handleInputChange} placeholder="Zip Code" required />
+          <input type="text" name="country" value={formData.country} onChange={handleInputChange} placeholder="Country" required />
         </div>
 
-        <input type="text" placeholder="Phone Number" required />
+        <input type="text" name="phone" value={formData.phone} onChange={handleInputChange} placeholder="Phone Number" required />
 
       </div>
 
@@ -62,7 +113,7 @@ const PlaceOrder = () => {
 
           <div className="cart-total-details">
             <p>Subtotal</p>
-            <p>$120</p>
+            <p>${getTotalCartAmount()}</p>
           </div>
 
           <div className="cart-total-details">
@@ -74,7 +125,7 @@ const PlaceOrder = () => {
 
           <div className="cart-total-details">
             <b>Total</b>
-            <b>$122</b>
+            <b>${getTotalCartAmount() + 2}</b>
           </div>
 
           <button type="submit">

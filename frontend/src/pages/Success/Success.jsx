@@ -14,8 +14,8 @@ const Success = () => {
 
         <p>Your delicious food is being prepared.</p>
 
-        <button onClick={()=>navigate("/")}>
-          Back to Home
+        <button onClick={()=>navigate("/myorders")}>
+          View My Orders
         </button>
 
       </div>
